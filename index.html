@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>FLEX / BEAT ARCADE · 赛博暖冬圣诞工位音游</title>
+  <link rel="stylesheet" href="./styles.css?v=23" />
+</head>
+<body class="theme-xmas">
+  <!-- Ambient atmospheric backdrop behind the 9:16 phone stage on desktop -->
+  <div class="arcade-ambient" id="arcadeAmbient" aria-hidden="true"></div>
+
+  <div class="arcade-shell" id="arcadeShell">
+    <!-- ==================== 9:16 IMMERSIVE ARCADE STAGE ==================== -->
+    <main class="phone-stage" id="phoneStage" aria-label="2D 工位微运动音游跟练">
+      <!-- Ultra-Clean Minimal Top Bar (Zero overflow, 4 clean circular right buttons!) -->
+      <header class="hud-top">
+        <button class="stage-pill-btn" id="stageBadgeBtn" type="button" title="点击切换工位音游关卡">
+          <span class="stage-diamond">🎄</span>
+          <span class="stage-badge-text" id="stageBadge">饭后控糖</span>
+        </button>
+
+        <div class="hud-right">
+          <span class="hud-meta" id="hudMeta">1min · 🌿轻柔</span>
+          <button class="hud-mini-btn theme-toggle-btn active-xmas" id="themeToggleBtn" type="button" title="切换 🎄 圣诞限定主题 / ⚡ 原版赛博主题" aria-label="切换圣诞主题">
+            <span id="themeToggleIcon">🎄</span>
+          </button>
+          <button class="hud-mini-btn" id="levelDrawerBtn" type="button" title="切换音游关卡与放松强度" aria-label="选关">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
+          </button>
+          <button class="hud-mini-btn" id="muteBtn" type="button" title="开关音游电子乐" aria-label="静音开关">
+            <svg class="ico-on" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 7 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>
+            <svg class="ico-off" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+          </button>
+          <button class="hud-mini-btn boss-btn" id="bossKeyBtn" type="button" title="老板来了（快捷键 B / Esc）" aria-label="老板键极速伪装">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="7.5" height="6" rx="2.2"/><rect x="14" y="9" width="7.5" height="6" rx="2.2"/><path d="M10 11.5h4"/><path d="M2.5 10.5L1 9.5M21.5 10.5L23 9.5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Luminous Master Progress Bar + Glowing Miniature Santa Sleigh Dot & Right-End Christmas Tree! -->
+      <div class="master-progress" aria-hidden="true">
+        <div class="master-progress-track">
+          <div class="master-progress-fill" id="masterProgressFill"></div>
+          <span class="master-progress-sleigh" id="masterProgressSleigh">🛷</span>
+        </div>
+        <span class="master-progress-tree" id="masterProgressTree">🎄</span>
+      </div>
+
+      <!-- Minimal Live Musical Bar Beat-Dot Indicator (4 dots for 4/4 · 3 dots for 3/4 & 6/8!) -->
+      <div class="beat-meter-strip" id="beatMeterStrip" aria-label="当前圣诞主题曲与小节拍点指示">
+        <span class="beat-meter-song" id="beatMeterSong">🎵 Jingle Bells · 4/4</span>
+        <div class="beat-meter-dots" id="beatMeterDots"></div>
+      </div>
+
+      <!-- ==================== UPPER ARENA: ENERGY RING + CHRISTMAS MASCOT + SIDE CUES ==================== -->
+      <section class="mascot-arena" id="mascotArena">
+        <div class="side-cue side-left" id="sideCueLeft">
+          <div class="cue-arrow" id="leftArrow">▲</div>
+          <div class="cue-word" id="leftWord">左脚</div>
+          <div class="cue-sub" id="leftSub">比目鱼肌</div>
+        </div>
+
+        <div class="energy-orb-wrap" id="energyOrbWrap">
+          <canvas class="halo-canvas" id="haloCanvas"></canvas>
+          <div class="mascot-stage" id="mascotStage"></div>
+        </div>
+
+        <div class="side-cue side-right" id="sideCueRight">
+          <div class="cue-arrow" id="rightArrow">▲</div>
+          <div class="cue-word" id="rightWord">右脚</div>
+          <div class="cue-sub" id="rightSub">连击 00</div>
+        </div>
+      </section>
+
+      <!-- ==================== MIDDLE 2D PERSPECTIVE RHYTHM HIGHWAY (Santa Riding Rudolph!) ==================== -->
+      <section class="highway-stage" id="highwayStage" aria-label="音游轨道与圣诞驯鹿领航区">
+        <canvas class="highway-canvas" id="highwayCanvas"></canvas>
+
+        <!-- Left / Right invisible divider preserving joyful optional click sparkles -->
+        <div class="dual-tap-zones" id="dualTapZones" aria-hidden="true">
+          <button class="tap-zone-l" id="tapZoneL" type="button" tabindex="-1"></button>
+          <button class="tap-zone-r" id="tapZoneR" type="button" tabindex="-1"></button>
+        </div>
+
+        <!-- Crisp Entry Intro Overlay: Duration + Difficulty + Markov Seed + Hands-Free CTA -->
+        <div class="intro-overlay" id="introOverlay">
+          <div class="intro-card">
+            <div class="intro-kicker" id="introKicker">118 拍阶梯电音踩点型 · 餐后控糖双轨主推</div>
+            <h2 class="intro-title" id="introTitle">饭后控糖·双脚发电局</h2>
+            <p class="intro-mantra" id="introMantra">解放双手 · 看屏跟圣诞驯鹿踩电门、稳血糖</p>
+
+            <div class="intro-selectors">
+              <div class="duration-switcher intro-duration" id="introDurationRow" role="tablist" aria-label="选择局时长"></div>
+              <div class="diff-switcher intro-diff" id="introDiffRow" role="tablist" aria-label="选择放松强度"></div>
+            </div>
+
+            <div class="act-preview-row">
+              <div class="act-preview-line" id="introActPreview">1 min 3幕快充 · 118拍</div>
+              <button class="seed-reroll-btn" id="introRerollBtn" type="button" title="切换智能编排新松解谱">🎲 #1248</button>
+            </div>
+
+            <div class="intro-actions">
+              <button class="start-cta-btn" id="startPlayBtn" type="button">
+                <span>▶</span>
+                <span>看屏开始跟练</span>
+              </button>
+              <button class="intro-pick-btn" id="introPickLevelBtn" type="button">7 大关卡</button>
+            </div>
+            <div class="intro-tip" id="introTip">解放双手纯看屏跟练 · 随时按 B 键 0ms 开启老板伪装</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BOTTOM CUE PILL & ULTRA-CLEAN SINGLE STATUS LINE ==================== -->
+      <footer class="cue-dock">
+        <div class="cue-pill" id="bottomCuePill">
+          <span class="cue-pill-text" id="bottomCueText">准备跟练</span>
+          <span class="cue-pill-countdown" id="bottomCueCountdown"></span>
+        </div>
+        <div class="dock-micro-hint">
+          <span id="levelGoalMini">🌿 轻柔唤醒 · 解放双手看屏跟练</span>
+        </div>
+      </footer>
+
+      <!-- ==================== ULTRA-LEAN 3-BUTTON VICTORY OVERLAY (Upper Mascot Unobstructed!) ==================== -->
+      <section class="victory-overlay" id="victoryOverlay" aria-hidden="true">
+        <div class="victory-hero-top">
+          <div class="victory-hero-combo">
+            <strong id="vHeroCombo">88</strong>
+            <span id="vHeroBadge">全连通关 · 🌿 轻柔唤醒 · 1 min</span>
+          </div>
+        </div>
+
+        <div class="victory-card victory-card-lean">
+          <h2 class="victory-headline" id="victoryHeadline">饭后控糖 · 滑行通关!</h2>
+          <p class="victory-lean-sub" id="victoryLeanSub">3 幕全通 · 88 连击</p>
+
+          <div class="victory-actions">
+            <button class="v-btn v-btn-primary" id="levelUpBtn" type="button">🔥 加强一档 · 深度舒展</button>
+            <button class="v-btn v-btn-secondary" id="nextLevelBtn" type="button">▶ 下一动作</button>
+            <button class="v-btn v-btn-secondary" id="replayBtn" type="button">↺ 再来一局</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lightweight Frosted Toast for Secret Lock & Demo Prompts -->
+      <div class="stage-toast" id="stageToast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+      <!-- ==================== MOBILE 7+1 LEVEL & RELAXATION INTENSITY PICKER SHEET ==================== -->
+      <section class="sheet-modal" id="levelSheet" aria-hidden="true">
+        <div class="sheet-backdrop" id="sheetBackdrop"></div>
+        <div class="sheet-panel">
+          <div class="sheet-handle"></div>
+          <div class="sheet-header">
+            <div>
+              <span class="sheet-eyebrow">FLEX / BEAT · WARM-WINTER</span>
+              <h3>选关 · 时长 · 放松强度</h3>
+            </div>
+            <button class="sheet-close" id="closeSheetBtn" type="button" aria-label="关闭">✕</button>
+          </div>
+          <div class="duration-switcher sheet-duration" id="sheetDurationRow" role="tablist" aria-label="选择局时长"></div>
+          <div class="diff-switcher sheet-diff" id="sheetDiffRow" role="tablist" aria-label="选择放松强度"></div>
+          <div class="act-preview-row sheet-seed-row">
+            <div class="act-preview-line sheet-preview" id="sheetActPreview">1 min 3幕快充</div>
+            <button class="seed-reroll-btn" id="sheetRerollBtn" type="button" title="切换智能编排新松解谱">🎲 #1248</button>
+          </div>
+          <div class="sheet-level-grid" id="mobileLevelGrid"></div>
+          <div class="sheet-foot-tip">纯 2D 解放双手看屏跟练 · B 键 0ms 切换平安夜封网值班大屏</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== DESKTOP LIGHTWEIGHT 7+1 LAUNCHER RAIL (>= 960px) ==================== -->
+    <aside class="desktop-rail" aria-label="工位微运动音游关卡列表">
+      <div class="rail-header">
+        <div>
+          <span class="rail-eyebrow">FLEX / BEAT · WARM-WINTER XMAS</span>
+          <h1>工位微运动音游</h1>
+        </div>
+        <span class="rail-cleared-pill" id="railClearedPill">已通 0 / 7</span>
+      </div>
+
+      <div class="rail-controls-box">
+        <div class="duration-switcher" id="railDurationRow" role="tablist" aria-label="局时长切换"></div>
+        <div class="diff-switcher" id="railDiffRow" role="tablist" aria-label="放松强度切换"></div>
+        <div class="rail-preview-row">
+          <div class="act-preview-line rail-preview" id="railActPreview">3 幕快充</div>
+          <button class="seed-reroll-btn" id="railRerollBtn" type="button" title="重新生成智能编排松解谱面">🎲 #1248</button>
+        </div>
+      </div>
+
+      <div class="rail-cards" id="desktopLevelList"></div>
+
+      <div class="rail-cheatsheet">
+        <div class="cheat-row"><span>🙌 <strong>解放双手</strong></span><span>· 纯看屏幕跟圣诞驯鹿节奏发力</span></div>
+        <div class="cheat-row"><kbd>B</kbd> / <kbd>Esc</kbd><span>· 0ms 瞬切「圣诞大促封网值班大屏」</span></div>
+        <div class="cheat-row"><kbd>🎄</kbd> / <kbd>R</kbd><span>· 顶栏换肤 / 一键重开本局</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 0ms INSTANT BOSS-KEY STEALTH DASHBOARD (Dual Theme: Xmas Promo Freeze-Watch / Classic CoreMesh) ==================== -->
+  <div class="boss-overlay" id="bossOverlay" aria-hidden="true">
+    <div class="boss-window">
+      <div class="boss-topbar">
+        <div class="boss-brand">
+          <span class="boss-dot"></span>
+          <strong id="bossTitleText">CoreMesh · 圣诞大促流量洪峰 &amp; 平安夜封网值班大屏</strong>
+          <span class="boss-env-tag" id="bossEnvTag">EVE-FREEZE-26</span>
+        </div>
+        <div class="boss-top-right">
+          <span class="boss-clock" id="bossClock">14:32:08 CST</span>
+          <button class="boss-exit-btn" id="bossExitBtn" type="button">v2.14.8 · Close (Esc)</button>
+        </div>
+      </div>
+
+      <div class="boss-kpi-grid">
+        <div class="boss-kpi">
+          <span class="bk-label" id="bkLbl1">Cluster Availability</span>
+          <strong class="bk-val ok" id="bkAvail">99.996%</strong>
+          <span class="bk-sub" id="bkSub1">64 / 64 Pods Healthy</span>
+        </div>
+        <div class="boss-kpi">
+          <span class="bk-label" id="bkLbl2">xmas-promo-gateway P99</span>
+          <strong class="bk-val" id="bkLatency">12.8 ms</strong>
+          <span class="bk-sub" id="bkSub2">SLO Target &lt; 25.0 ms</span>
+        </div>
+        <div class="boss-kpi">
+          <span class="bk-label" id="bkLbl3">santa-coupon-svc QPS</span>
+          <strong class="bk-val" id="bkQps">28,460 /s</strong>
+          <span class="bk-sub" id="bkSub3">Freeze Guard: ARMED</span>
+        </div>
+        <div class="boss-kpi">
+          <span class="bk-label" id="bkLbl4">eve-freeze-guard Watch</span>
+          <strong class="bk-val cyan">LOCKED (0 WARN)</strong>
+          <span class="bk-sub" id="bkSub4">On-call: SRE-Promo-Night</span>
+        </div>
+      </div>
+
+      <div class="boss-main-grid">
+        <div class="boss-panel">
+          <div class="bp-head" id="bossTableHead">平安夜封网核心微服务链路矩阵（圣诞零点流量护航）</div>
+          <table class="boss-table">
+            <thead>
+              <tr>
+                <th>Service Node</th>
+                <th>Revision</th>
+                <th>P99 (ms)</th>
+                <th>GC Pause</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bossTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="boss-panel boss-log-panel">
+          <div class="bp-head"><span id="bossLogHead">封网值班实时守护与压测日志流</span> <span class="bp-live">● LIVE</span></div>
+          <div class="boss-log-stream" id="bossLogStream"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=23"></script>
+</body>
+</html>
